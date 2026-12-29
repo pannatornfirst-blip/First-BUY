@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ร้านเสื้อผ้าออนไลน์</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #111; }
+    header { background: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; }
+    .container { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 220px; object-fit: cover; background: #eee; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .price { font-weight: 700; color: #e11d48; }
+    button { cursor: pointer; border: 0; border-radius: 8px; padding: 9px 12px; background: #111; color: #fff; }
+    button.secondary { background: #e5e7eb; color: #111; }
+    .cart-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-top: 24px; }
+    input, select { width: 100%; padding: 9px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; margin-top: 6px; }
+    .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #e5e7eb; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>👕 ร้านเสื้อผ้าของฉัน</strong>
+    <div style="display:flex; gap:8px;">
+      <button class="secondary" onclick="copyStoreLink()">คัดลอกลิงก์ร้าน</button>
+      <a href="./admin.html"><button class="secondary">หลังบ้าน / สรุปยอด</button></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>สินค้าทั้งหมด</h2>
+    <div id="productGrid" class="grid"></div>
+
+    <section class="cart-box">
+      <h3>🛒 ตะกร้าสินค้า (<span id="cartCount">0</span>)</h3>
+      <div id="cartItems"></div>
+      <p><strong>รวมทั้งสิ้น: <span id="cartTotal">0</span> บาท</strong></p>
+
+      <h4>ข้อมูลจัดส่ง</h4>
+      <input id="custName" placeholder="ชื่อ-นามสกุล" />
+      <input id="custPhone" placeholder="เบอร์โทรศัพท์" />
+      <input id="custAddress" placeholder="ที่อยู่จัดส่ง" />
+      <input id="slipRef" placeholder="เลขที่อ้างอิงสลิป / หมายเหตุการโอน" />
+      <div style="margin-top:12px;">
+        <button onclick="checkout()">ยืนยันสั่งซื้อ</button>
+      </div>
+      <p id="orderStatus" style="color:#15803d; font-weight:600;"></p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+  <script>
+    renderStore();
+    renderCart();
+  </script>
+</body>
+</html>
