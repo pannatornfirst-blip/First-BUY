@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>หลังบ้านร้านเสื้อผ้า</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #111; }
+    header { background: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; }
+    .container { max-width: 1040px; margin: 20px auto; padding: 0 16px; display: grid; gap: 20px; }
+    .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+    input, select { width: 100%; padding: 9px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; margin-top: 6px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    button { cursor: pointer; border: 0; border-radius: 8px; padding: 9px 12px; background: #111; color: #fff; }
+    button.danger { background: #dc2626; }
+    button.secondary { background: #e5e7eb; color: #111; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .kpi { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>📊 หลังบ้าน & สรุปยอดขาย</strong>
+    <a href="./index.html"><button class="secondary">กลับไปหน้าร้าน</button></a>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h3>สรุปยอดขายอัตโนมัติ</h3>
+      <div class="kpis">
+        <div class="kpi"><div>ยอดขายวันนี้</div><strong id="todaySales">0</strong> บาท</div>
+        <div class="kpi"><div>ยอดขายเดือนนี้</div><strong id="monthSales">0</strong> บาท</div>
+        <div class="kpi"><div>จำนวนออเดอร์ทั้งหมด</div><strong id="orderCount">0</strong> รายการ</div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="secondary" onclick="exportOrdersCSV()">ดาวน์โหลดรายงาน CSV (เปิดใน Excel/Calc)</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>เพิ่มสินค้าเสื้อผ้า</h3>
+      <div class="form-grid">
+        <input id="pName" placeholder="ชื่อเสื้อ เช่น เสื้อยืดโอเวอร์ไซซ์" />
+        <input id="pPrice" type="number" placeholder="ราคา (บาท)" />
+        <input id="pSizes" placeholder="ไซซ์ เช่น S,M,L,XL" value="S,M,L,XL" />
+        <input id="pStock" type="number" placeholder="สต็อกรวม" value="10" />
+        <input id="pImg" placeholder="ลิงก์รูปภาพ (https://...)" />
+      </div>
+      <div style="margin-top:10px;">
+        <button onclick="addProduct()">บันทึกสินค้า</button>
+      </div>
+      <div id="adminProducts"></div>
+    </section>
+
+    <section class="panel">
+      <h3>รายการคำสั่งซื้อล่าสุด</h3>
+      <div id="adminOrders"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+  <script>
+    renderAdmin();
+  </script>
+</body>
+</html>
